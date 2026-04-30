@@ -1,0 +1,249 @@
+/* ============================================================
+   MIA VISIÓN — layout.css
+   Navbar, footer y componentes de layout compartidos
+   ============================================================ */
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 18px 0;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(168,212,232,.35);
+  transition: padding .3s, box-shadow .3s;
+}
+nav.scrolled {
+  padding: 12px 0;
+  box-shadow: var(--shadow);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+.logo-main {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  background: linear-gradient(120deg, var(--blue-dark), var(--blue-mid));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: .02em;
+}
+.logo-mid {
+  -webkit-text-fill-color: var(--blue-mid);
+}
+.logo-sub {
+  font-size: .6rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--grey-logo);
+  font-weight: 400;
+  margin-top: 1px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: .79rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+  transition: color .2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1.5px;
+  background: var(--blue-mid);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s;
+}
+.nav-links a:hover { color: var(--blue-dark); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-links a.active { color: var(--blue-dark); }
+.nav-links a.active::after { transform: scaleX(1); }
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid)) !important;
+  color: var(--white) !important;
+  padding: 10px 24px !important;
+  border-radius: var(--r);
+  font-weight: 500 !important;
+  transition: opacity .2s, transform .2s !important;
+  box-shadow: 0 4px 16px rgba(37,99,168,.3);
+}
+.nav-cta:hover { opacity: .9; transform: translateY(-1px); }
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--blue-dark);
+  transition: all .3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  position: fixed;
+  top: 60px; left: 0; right: 0;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  z-index: 199;
+  box-shadow: var(--shadow);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: 14px var(--pad-x);
+  font-size: .86rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  transition: color .2s, background .2s;
+}
+.mobile-menu a:hover { color: var(--blue-dark); background: var(--off); }
+.mobile-menu a.nav-cta-mobile {
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+  color: white;
+  text-align: center;
+  border: none;
+}
+
+/* ── TRUST BAR ── */
+.trust {
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+  padding: 20px 0;
+}
+.trust-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  flex-wrap: wrap;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255,255,255,.75);
+  font-size: .74rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tdot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--blue-light);
+  flex-shrink: 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #0d1f35;
+  padding: 56px 0 30px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(168,212,232,.1);
+  margin-bottom: 28px;
+}
+.footer-brand .f-logo {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  background: linear-gradient(120deg, var(--blue-light), #7abcd8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+.footer-brand p {
+  font-size: .78rem;
+  color: rgba(255,255,255,.3);
+  max-width: 240px;
+  line-height: 1.85;
+}
+.f-col h4 {
+  font-size: .63rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.3);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+.f-col ul { display: flex; flex-direction: column; gap: 9px; }
+.f-col a {
+  font-size: .79rem;
+  color: rgba(255,255,255,.5);
+  transition: color .2s;
+}
+.f-col a:hover { color: var(--blue-light); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.footer-bottom p { font-size: .71rem; color: rgba(255,255,255,.2); }
+.footer-legal { display: flex; gap: 22px; }
+.footer-legal a { font-size: .69rem; color: rgba(255,255,255,.2); transition: color .2s; }
+.footer-legal a:hover { color: rgba(255,255,255,.5); }
+
+/* ── RESPONSIVE LAYOUT ── */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .trust-inner { gap: 20px; }
+  .trust-item { font-size: .68rem; }
+}

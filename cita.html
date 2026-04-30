@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar Cita — Mia Visión Óptica</title>
+  <meta name="description" content="Agenda tu cita en Mia Visión Óptica. Examen visual, lentes de contacto, monturas. Rápido y sin complicaciones.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html">
+      <div class="logo-text">
+        <span class="logo-main">MIA<span style="-webkit-text-fill-color:var(--blue-mid)">VISIÓN</span></span>
+        <span class="logo-sub">Ó p t i c a l</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="cita.html" class="nav-cta">Agendar Cita</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu" class="mobile-menu">
+  <a href="servicios.html">Servicios</a>
+  <a href="catalogo.html">Catálogo</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="cita.html" class="nav-cta-mobile">Agendar Cita</a>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="eyebrow"><span class="dash"></span><span>Reserva tu espacio</span></div>
+    <h1>Agendar Cita</h1>
+    <p>Reserva tu cita en minutos. Te confirmaremos por email o teléfono.</p>
+  </div>
+</div>
+
+<section class="cita-section">
+  <div class="container">
+    <div class="cita-grid">
+
+      <!-- Formulario de cita -->
+      <form class="cita-form reveal" id="cita-form" novalidate>
+        <h3>Solicitar tu cita</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+          </div>
+          <div class="form-group">
+            <label for="apellido">Apellido *</label>
+            <input type="text" id="apellido" name="apellido" placeholder="Tus apellidos" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono *</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+593 99 XXX XXXX" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="servicio">Tipo de servicio *</label>
+          <select id="servicio" name="servicio" required>
+            <option value="">¿Qué necesitas?</option>
+            <option value="examen-visual">Examen visual completo</option>
+            <option value="lentes-contacto">Adaptación lentes de contacto</option>
+            <option value="monturas">Elección de monturas</option>
+            <option value="gafas-sol">Gafas de sol graduadas</option>
+            <option value="revision">Revisión / control periódico</option>
+            <option value="asesoramiento">Asesoramiento visual</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fecha">Fecha preferida *</label>
+            <input type="date" id="fecha" name="fecha" required>
+          </div>
+          <div class="form-group">
+            <label for="hora">Horario preferido</label>
+            <select id="hora" name="hora">
+              <option value="">Cualquier hora</option>
+              <option value="manana">Mañana (9:00 – 13:00)</option>
+              <option value="tarde">Tarde (14:00 – 18:00)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notas">Notas adicionales</label>
+          <textarea id="notas" name="notas" placeholder="Graduación actual, alguna consulta específica, etc." style="min-height:90px"></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">Solicitar cita →</button>
+      </form>
+
+      <!-- Panel informativo -->
+      <div class="cita-info-panel reveal" style="transition-delay:.12s">
+        <div class="cita-tip">
+          <h4>Horario de citas</h4>
+          <div class="horario-grid">
+            <div class="horario-row"><span>Lunes – Viernes</span><span>9:00 – 18:00</span></div>
+            <div class="horario-row"><span>Sábados</span><span>9:00 – 14:00</span></div>
+            <div class="horario-row"><span>Domingos</span><span>Cerrado</span></div>
+          </div>
+        </div>
+
+        <div class="cita-tip">
+          <h4>¿Qué traer a tu cita?</h4>
+          <ul>
+            <li>Tus gafas o lentes actuales (si los tienes)</li>
+            <li>Cédula o documento de identidad</li>
+            <li>Receta médica anterior (si tienes)</li>
+            <li>Lista de medicamentos (si tomas alguno)</li>
+          </ul>
+        </div>
+
+        <div class="cita-tip">
+          <h4>¿Cuánto dura la cita?</h4>
+          <p>Un examen visual completo dura entre 30 y 45 minutos. Si también eliges montura, calcula unos 60 minutos en total.</p>
+        </div>
+
+        <div class="cita-tip">
+          <h4>¿Necesitas ayuda?</h4>
+          <p>Llámanos directamente o escríbenos por WhatsApp:</p>
+          <p style="margin-top:8px;font-weight:500;color:var(--blue-mid)"><a href="tel:+593990000000">+593 99 XXX XXXX</a></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">MIA VISIÓN</div><p>Especialistas en salud visual con más de 15 años cuidando la vista de las familias ecuatorianas.</p></div>
+      <div class="f-col"><h4>Servicios</h4><ul><li><a href="servicios.html#examen">Examen visual</a></li><li><a href="servicios.html#lentes">Lentes de contacto</a></li><li><a href="catalogo.html#monturas">Monturas</a></li><li><a href="catalogo.html#sol">Gafas de sol</a></li></ul></div>
+      <div class="f-col"><h4>Empresa</h4><ul><li><a href="nosotros.html">Nosotros</a></li><li><a href="cita.html">Agendar cita</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="f-col"><h4>Contacto</h4><ul><li><a href="tel:+593990000000">+593 99 XXX XXXX</a></li><li><a href="mailto:info@miavision.com.ec">info@miavision.com.ec</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Mia Visión Óptica. Todos los derechos reservados.</p>
+      <div class="footer-legal"><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/forms.js"></script>
+</body>
+</html>

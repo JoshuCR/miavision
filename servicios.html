@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios — Mia Visión Óptica</title>
+  <meta name="description" content="Examen visual completo, lentes de contacto, monturas, gafas de sol y asesoramiento personalizado. Servicios ópticos profesionales en Ecuador.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    /* ── Hero de servicios con foto + órbitas ── */
+    .page-hero-svc {
+      min-height: 300px;
+      padding: 120px 0 60px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      display: flex;
+      align-items: center;
+    }
+    /* Fallback: gradiente azul si no hay foto */
+    .page-hero-svc-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(145deg, #1a3a5c 0%, #2563a8 60%, #4a8fb8 100%);
+      z-index: 0;
+    }
+    /* Foto real encima del gradiente */
+    .page-hero-svc-photo {
+      position: absolute; inset: 0;
+      background-image: url('img/hero-servicios.jpg');
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+    }
+    /* Overlay oscuro sobre la foto */
+    .page-hero-svc-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(145deg, rgba(26,58,92,.78), rgba(37,99,168,.65));
+      z-index: 2;
+    }
+    /* Órbitas */
+    .page-hero-svc .orbit {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,.15);
+      z-index: 3;
+    }
+    .page-hero-svc .o1 { inset: -80px; animation: spin 30s linear infinite; }
+    .page-hero-svc .o2 { inset: 40px; animation: spin 20s linear infinite reverse; }
+    .page-hero-svc .o3 { inset: 140px; animation: spin 14s linear infinite; }
+    /* Contenido encima */
+    .page-hero-svc .container { position: relative; z-index: 4; }
+    .page-hero-svc .eyebrow span { color: rgba(168,212,232,.9); }
+    .page-hero-svc .eyebrow .dash { background: rgba(168,212,232,.6); }
+    .page-hero-svc h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 300; line-height: 1.1;
+      letter-spacing: -.02em;
+      color: white; margin-bottom: 16px;
+    }
+    .page-hero-svc h1 em { font-style: italic; color: var(--blue-light); }
+    .page-hero-svc p {
+      font-size: .93rem; color: rgba(255,255,255,.65);
+      max-width: 480px; margin: 0 auto; line-height: 1.85;
+    }
+    /* Ola inferior */
+    .page-hero-svc-wave {
+      position: absolute; bottom: -2px; left: 0; right: 0; z-index: 5;
+      height: 50px;
+      background: white;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    /* ── Sección de servicios ── */
+    .services-detail { padding: 60px 0 80px; }
+
+    .service-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .service-item:first-child { padding-top: 0; }
+    .service-item:last-child  { border-bottom: none; }
+    .service-item.reverse     { direction: rtl; }
+    .service-item.reverse > * { direction: ltr; }
+
+    /* Imagen de cada servicio */
+    .service-visual {
+      border-radius: var(--r-xl);
+      height: 300px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--blue-pale), #d4eaf7);
+    }
+    /* Foto real del servicio:
+       Examen visual  → img/svc-examen.jpg
+       Lentes         → img/svc-lentes.jpg
+       Gafas de sol   → img/svc-sol.jpg
+       Asesoramiento  → img/svc-asesoria.jpg
+    */
+    .service-visual img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      display: block;
+      border-radius: var(--r-xl);
+    }
+    /* Placeholder cuando no hay foto */
+    .svc-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 14px;
+    }
+    .svc-placeholder svg { width: 72px; color: var(--blue-mid); opacity: .35; }
+    .svc-placeholder span {
+      font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); opacity: .6;
+    }
+    /* Decoración esquina */
+    .service-visual::after {
+      content: '';
+      position: absolute; top: -50px; right: -50px;
+      width: 160px; height: 160px; border-radius: 50%;
+      background: rgba(37,99,168,.07);
+      pointer-events: none;
+    }
+
+    .service-num-big {
+      font-family: var(--serif);
+      font-size: 4rem; font-weight: 600;
+      color: var(--blue-pale); line-height: 1;
+      margin-bottom: 8px;
+    }
+    .service-content h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 300; margin-bottom: 12px;
+    }
+    .service-content h2 em { font-style: italic; color: var(--blue-mid); }
+    .service-content p {
+      font-size: .86rem; color: var(--muted);
+      line-height: 1.9; margin-bottom: 14px;
+    }
+    .service-features { display: flex; flex-direction: column; gap: 7px; margin: 16px 0 22px; }
+    .service-feature  { display: flex; gap: 10px; align-items: flex-start; font-size: .82rem; color: var(--muted); }
+    .sf-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue-mid); flex-shrink: 0; margin-top: 8px; }
+    .service-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .service-price {
+      display: inline-flex; align-items: baseline; gap: 5px;
+      padding: 9px 18px;
+      background: var(--off); border-radius: var(--r); border: 1px solid var(--border);
+    }
+    .sp-from  { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .sp-price { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--blue-dark); }
+
+    @media (max-width: 900px) {
+      .service-item { grid-template-columns: 1fr; gap: 32px; }
+      .service-item.reverse { direction: ltr; }
+      .service-visual { height: 220px; }
+      .service-num-big { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html">
+      <div class="logo-text">
+        <span class="logo-main">MIA<span style="-webkit-text-fill-color:var(--blue-mid)">VISIÓN</span></span>
+        <span class="logo-sub">Ó p t i c a l</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="https://wa.me/593962937107?text=Hola%2C%20quiero%20agendar%20una%20cita%20en%20Mia%20Visión" target="_blank" rel="noopener" class="nav-cta">Agendar Cita</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu" class="mobile-menu">
+  <a href="servicios.html">Servicios</a>
+  <a href="catalogo.html">Catálogo</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="https://wa.me/593962937107?text=Hola%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener" class="nav-cta-mobile">Agendar Cita</a>
+</div>
+
+<!-- HERO CON FOTO + ÓRBITAS -->
+<div class="page-hero-svc">
+  <div class="page-hero-svc-bg"></div>
+  <div class="page-hero-svc-photo"></div>
+  <div class="page-hero-svc-overlay"></div>
+  <div class="orbit o1"></div>
+  <div class="orbit o2"></div>
+  <div class="orbit o3"></div>
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center">
+      <span class="dash" style="background:rgba(168,212,232,.5)"></span>
+      <span>Lo que ofrecemos</span>
+    </div>
+    <h1>Servicios para tu <em>salud visual</em></h1>
+    <p>Atención optométrica integral con los mejores profesionales y tecnología de punta.</p>
+  </div>
+  <div class="page-hero-svc-wave"></div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="services-detail">
+  <div class="container">
+
+    <!-- 01 Examen visual -->
+    <div class="service-item reveal" id="examen">
+      <div class="service-visual">
+        <img src="img/svc-examen.jpg" alt="Examen visual Mia Visión">
+      </div>
+      <div class="service-content">
+        <div class="service-num-big">01</div>
+        <h2>Examen Visual <em>Completo</em></h2>
+        <p>Evaluación exhaustiva de tu salud ocular con equipos de diagnóstico de última generación. Detectamos y graduamos miopía, hipermetropía, astigmatismo y presbicia con precisión milimétrica.</p>
+        <div class="service-features">
+          <div class="service-feature"><span class="sf-dot"></span><span>Refracción objetiva y subjetiva</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Evaluación de salud ocular externa e interna</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Medición de presión intraocular</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Informe detallado y receta actualizada</span></div>
+        </div>
+        <div class="service-actions">
+          <div class="service-price"><span class="sp-from">Desde</span><span class="sp-price">$25</span></div>
+          <a href="https://wa.me/593962937107?text=Hola%2C%20quiero%20agendar%20un%20examen%20visual" target="_blank" rel="noopener" class="btn-primary">Agendar examen</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 Lentes de contacto -->
+    <div class="service-item reverse reveal" id="lentes" style="transition-delay:.06s">
+      <div class="service-visual">
+                <img src="img/svc-lentes.jpg" alt="Lentes de contacto Mia Visión">
+      </div>
+      <div class="service-content">
+        <div class="service-num-big">02</div>
+        <h2>Lentes de <em>Contacto</em></h2>
+        <p>Adaptación profesional de lentes de contacto blandos y rígidos. Evaluamos la curvatura y morfología de tu córnea para garantizar la máxima comodidad y salud ocular.</p>
+        <div class="service-features">
+          <div class="service-feature"><span class="sf-dot"></span><span>Lentes diarios, quincenales y mensuales</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Tóricos para astigmatismo</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Multifocales para presbicia</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Seguimiento y revisión incluidos</span></div>
+        </div>
+        <div class="service-actions">
+          <div class="service-price"><span class="sp-from">Desde</span><span class="sp-price">$28</span></div>
+          <a href="https://wa.me/593962937107?text=Hola%2C%20quiero%20adaptar%20lentes%20de%20contacto" target="_blank" rel="noopener" class="btn-primary">Consultar adaptación</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 Gafas de sol -->
+    <div class="service-item reveal" id="sol" style="transition-delay:.08s">
+      <div class="service-visual">
+                <img src="img/svc-sol.jpg" alt="Gafas de sol Mia Visión">
+      </div>
+      <div class="service-content">
+        <div class="service-num-big">03</div>
+        <h2>Gafas de <em>Sol</em></h2>
+        <p>Protección UV400 con estilo. Contamos con monturas polarizadas, fotocromáticas y graduadas para que proteger tu visión no signifique renunciar a tu personalidad.</p>
+        <div class="service-features">
+          <div class="service-feature"><span class="sf-dot"></span><span>Protección UV400 certificada</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Lentes polarizadas y fotocromáticas</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Disponibles con tu graduación exacta</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Marcas premium y opciones económicas</span></div>
+        </div>
+        <div class="service-actions">
+          <div class="service-price"><span class="sp-from">Desde</span><span class="sp-price">$60</span></div>
+          <a href="catalogo.html#sol" class="btn-primary">Ver modelos</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 Asesoramiento -->
+    <div class="service-item reverse reveal" style="transition-delay:.1s">
+      <div class="service-visual">
+                <img src="img/svc-asesoria.jpg" alt="Asesoramiento visual Mia Visión">
+      </div>
+      <div class="service-content">
+        <div class="service-num-big">04</div>
+        <h2>Asesoramiento <em>Visual</em></h2>
+        <p>No todos los ojos ni todos los estilos de vida son iguales. Nuestros especialistas te orientan para elegir la solución visual perfecta según tus necesidades, trabajo y preferencias estéticas.</p>
+        <div class="service-features">
+          <div class="service-feature"><span class="sf-dot"></span><span>Análisis de morfología facial para montura</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Consejo para actividades deportivas</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Orientación para trabajo con pantallas</span></div>
+          <div class="service-feature"><span class="sf-dot"></span><span>Sin presión, solo lo mejor para ti</span></div>
+        </div>
+        <div class="service-actions">
+          <a href="https://wa.me/593962937107?text=Hola%2C%20quiero%20asesoramiento%20visual" target="_blank" rel="noopener" class="btn-primary">Consultar gratis</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" style="padding:72px 0">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="sec-label"><span class="l"></span><span>Da el primer paso</span><span class="l"></span></div>
+      <h2>Agenda tu examen<br><em>visual hoy</em></h2>
+      <p>El primer paso para ver mejor es conocer el estado de tu visión. Agenda ahora.</p>
+      <div class="cta-btns" style="margin-top:32px">
+        <a href="https://wa.me/593962937107?text=Hola%2C%20quiero%20agendar%20una%20cita%20en%20Mia%20Visión" target="_blank" rel="noopener" class="btn-light" style="display:inline-flex;align-items:center;gap:8px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.532 5.847L.053 23.447a.75.75 0 0 0 .914.972l5.878-1.54A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.925 0-3.72-.525-5.254-1.438l-.376-.223-3.892 1.021 1.001-3.757-.245-.389A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Agendar por WhatsApp
+        </a>
+        <a href="contacto.html" class="btn-wh">Tengo una pregunta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">MIA VISIÓN</div><p>Especialistas en salud visual con más de 15 años cuidando la vista de las familias ecuatorianas.</p></div>
+      <div class="f-col"><h4>Servicios</h4><ul><li><a href="servicios.html#examen">Examen visual</a></li><li><a href="servicios.html#lentes">Lentes de contacto</a></li><li><a href="catalogo.html#monturas">Monturas</a></li><li><a href="catalogo.html#sol">Gafas de sol</a></li></ul></div>
+      <div class="f-col"><h4>Empresa</h4><ul><li><a href="nosotros.html">Nosotros</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="f-col"><h4>Contacto</h4><ul><li><a href="tel:+593990000000">+593 99 XXX XXXX</a></li><li><a href="mailto:info@miavision.com.ec">info@miavision.com.ec</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Mia Visión Óptica. Todos los derechos reservados.</p>
+      <div class="footer-legal"><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="chatbot/chatbot.js"></script>
+</body>
+</html>
