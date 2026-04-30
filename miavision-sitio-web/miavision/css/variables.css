@@ -1,0 +1,41 @@
+/* ============================================================
+   MIA VISIÓN — variables.css
+   Tokens de diseño globales
+   ============================================================ */
+
+:root {
+  /* Paleta */
+  --blue-dark:  #1a3a5c;
+  --blue-mid:   #2563a8;
+  --blue-steel: #4a8fb8;
+  --blue-light: #a8d4e8;
+  --blue-pale:  #dceef7;
+  --grey-logo:  #8a9aaa;
+  --white:      #ffffff;
+  --off:        #f5f9fc;
+  --ink:        #0d1f35;
+  --muted:      #6b7f91;
+  --border:     #d0e4ef;
+  --danger:     #d94f2e;
+
+  /* Tipografía */
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans:  'Outfit', sans-serif;
+
+  /* Sombras */
+  --shadow:    0 4px 24px rgba(26,58,92,.10);
+  --shadow-lg: 0 16px 56px rgba(26,58,92,.15);
+
+  /* Radios */
+  --r:    12px;
+  --r-lg: 24px;
+  --r-xl: 40px;
+
+  /* Layout */
+  --container: 1160px;
+  --pad-x: 36px;
+}
+
+@media (max-width: 768px) {
+  :root { --pad-x: 20px; }
+}
